@@ -1,0 +1,25 @@
+name: World Engine v0.1
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install & build engine
+        working-directory: engine
+        run: npm ci && npm run build
+      - name: Generate sample GLBs
+        run: node scripts/export-sample.mjs
+      - name: Upload GLB artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-v0.1
+          path: out/*.glb
