@@ -17,11 +17,12 @@ jobs:
 
       - name: Verify repo files
         run: |
+          pwd
           ls -la
           ls -la engine || true
 
-      - name: Install & build engine
-        run: npm --prefix engine install && npm --prefix engine run build
+      - name: Build engine
+        run: npx --yes tsc -p engine/tsconfig.json --module NodeNext --moduleResolution NodeNext --outDir engine/dist --target ES2022
 
       - name: Generate sample GLBs
         run: node scripts/export-sample.mjs
