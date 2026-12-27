@@ -15,14 +15,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Verify repo files
-        run: |
-          pwd
-          ls -la
-          ls -la engine || true
-
       - name: Build engine
-        run: npx --yes tsc -p engine/tsconfig.json --module NodeNext --moduleResolution NodeNext --outDir engine/dist --target ES2022
+        run: |
+          npm install --no-save typescript
+          ./node_modules/.bin/tsc -p engine/tsconfig.json --module NodeNext --moduleResolution NodeNext --outDir engine/dist --target ES2022
 
       - name: Generate sample GLBs
         run: node scripts/export-sample.mjs
