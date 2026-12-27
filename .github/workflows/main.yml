@@ -18,7 +18,8 @@ jobs:
       - name: Build engine
         run: |
           npm install --no-save typescript
-          ./node_modules/.bin/tsc -p engine/tsconfig.json --module NodeNext --moduleResolution NodeNext --outDir engine/dist --target ES2022
+          ls -la engine
+          (cd engine && ../node_modules/.bin/tsc -p tsconfig.json)
 
       - name: Generate sample GLBs
         run: node scripts/export-sample.mjs
