@@ -15,7 +15,7 @@ jobs:
           node-version: "22"
       - name: Install & build engine
         working-directory: engine
-        run: npm ci && npm run build
+        run: npm install && npm run build
       - name: Generate sample GLBs
         run: node scripts/export-sample.mjs
       - name: Upload GLB artifacts
